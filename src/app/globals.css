@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #090b0e;
+  --bg-surface: #12161c;
+  --bg-surface-elevated: #191f28;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f4f2ed;
+  --text-muted: #9aa3af;
+  --accent: #e5a93c;
+  --accent-hover: #f0ba54;
+  --accent-ink: #090b0e;
+  --status-supported: #34d399;
+  --status-partial: #fbbf24;
+  --status-unsupported: #f87171;
+
+  --text-heading: 1.5rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-be-vietnam-pro), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-visibility focus ring for keyboard and Smart TV D-pad navigation */
+:focus-visible {
+  outline: 3px solid var(--accent-hover);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cine-heading {
+  font-size: var(--text-heading);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.cine-body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.cine-sm {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+/* Hide scrollbars cleanly on horizontal media rails while keeping scroll & wheel intact */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -28,14 +28,14 @@ Preserve the installed skill and its configuration.
 
 When design recommendations conflict with accessibility, playback reliability, Smart TV compatibility, or performance, prioritize functional requirements.
 
-## 3. Approved Technology Stack
+## 3. Approved Technology Stack & Immutable Environment
 
 - Next.js App Router
 - TypeScript with strict mode
 - Tailwind CSS
 - Lucide React
 - shadcn/ui when appropriate
-- Supabase for persistent data and authentication
+- Supabase for persistent data and authentication (Phase 5+)
 - TMDB API for movie metadata
 - HLS.js and native HTML5 video
 - GitHub
@@ -46,6 +46,34 @@ Do not change the framework, database, hosting provider, or core architecture wi
 Do not introduce Docker, Redis, NestJS, microservices, or dedicated servers without a demonstrated requirement and approval.
 
 Prefer simple solutions over unnecessary abstractions.
+
+### Immutable Development Environment
+
+The owner's verified development environment must be preserved:
+
+- Windows
+- Node.js v24.18.0
+- npm v8.8.0
+- Git 2.51.2
+
+Strict environment constraints:
+
+- Do not upgrade or downgrade Node.js or npm.
+- Do not modify PATH or system environment variables.
+- Do not install global packages or another package manager.
+- Do not modify Windows system configuration.
+- Install dependencies locally within the project only.
+- Select stable, mutually compatible dependency versions, pin resolved versions in `package.json`, and maintain `package-lock.json`.
+- Do not use `--force` or `--legacy-peer-deps` to silently bypass dependency conflicts.
+- If a genuine compatibility issue occurs, stop, report the exact error, explain its cause, propose alternatives, and wait for owner approval.
+
+### Git, GitHub, and Vercel Ownership
+
+The project owner personally handles all Git commits, pushes, branches, merges, GitHub repository management, and Vercel project connection and deployment.
+
+- Do not perform Git write/remote operations or Vercel deployments automatically.
+- Do not create another repository or modify Git remotes.
+- Maintain `.gitignore` and ensure secrets are never committed.
 
 ## 4. Coding Standards
 
@@ -82,11 +110,19 @@ Only display a playable status when a valid authorized media source is configure
 
 Never fabricate movie streams, subtitle URLs, API responses, or successful playback results.
 
-Use modular media and subtitle provider interfaces.
+Use modular provider interfaces:
+
+- `MovieMetadataProvider`
+- `MediaProvider`
+- `SubtitleProvider`
+
+Design for future authorized automatic movie, episode, and subtitle synchronization (incremental sync, deduplication, retries, availability checks, provider-specific identifiers).
+
+Do not confuse TMDB catalog revalidation with automatic media synchronization.
 
 Support authorized media, public-domain content, and user-provided video sources.
 
-Do not bypass DRM, access controls, or provider restrictions.
+Do not bypass DRM, access controls, or provider restrictions, and do not implement unauthorized scraping.
 
 Respect provider attribution and licensing requirements.
 
@@ -121,11 +157,13 @@ Respect provider attribution and licensing requirements.
 
 ## 9. Smart TV Constraints
 
-Target TCL Google TV and Android TV browsers where supported.
+Target TCL Smart TV browsers (exact model, OS, and browser to be verified on real hardware).
 
-The exact TV model and browser capabilities must be verified.
+Do not assume universal Smart TV compatibility.
 
-- Provide a dedicated `/tv` interface.
+- Provide a lightweight `/diagnostics` page in Phase 1 to inspect browser user agent, viewport, HTML5 video, Native HLS, MSE, H.264/AAC, Fullscreen API, keyboard/remote events, and basic JS APIs.
+- Capability detection must not be presented as proof of successful real-world playback.
+- Provide a dedicated `/tv` interface (Phase 4).
 - Support D-pad and keyboard navigation.
 - Support arrow keys, Enter, OK, Back, and Escape.
 - Always provide visible focus indicators.
@@ -168,10 +206,13 @@ Desktop browser emulation is not proof of real Smart TV compatibility.
 - Never commit `.env` or credentials.
 - Maintain `.env.example` without real secrets.
 - Validate external media URLs.
-- Prevent SSRF when performing server-side requests.
-- Protect private routes and media access.
-- Configure Supabase Row Level Security.
-- Disable public indexing by default.
+- Prevent SSRF when performing server-side requests (covering DNS resolution, redirects, private IP ranges, and DNS rebinding protections where server-side fetching is necessary).
+- Protect private routes and media access (invite-only household auth and admin-only `/quan-ly` in Phase 5).
+- Configure Supabase Row Level Security and prevent unauthorized profile role escalation.
+- Enforce appropriate cache isolation for authenticated user-specific data.
+- Disable public indexing by default (`robots.ts` and `noindex`), remembering that `noindex` is not authentication or access control.
+- Before authentication is implemented, public preview deployments must contain only authorized public test content.
+- Target minimal operating costs without guaranteeing zero monthly costs, and never create paid resources without approval.
 - Do not log passwords, tokens, or sensitive information.
 - Do not weaken security to resolve implementation errors.
 
